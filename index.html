@@ -1,6 +1,187 @@
-<html>
-  <head><title>One Page Booking</title></head>
-  <body>
-    This is a test
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>loading...</title>
+		<base href="/booking/" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+		<style>
+			@charset "UTF-8";
+			*,
+			*:before,
+			*:after {
+				box-sizing: border-box;
+			}
+			html {
+				font-family: sans-serif;
+				line-height: 1.15;
+				-webkit-text-size-adjust: 100%;
+				-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+			}
+			body {
+				margin: 0;
+				font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial,
+					Noto Sans, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', Segoe UI Symbol,
+					'Noto Color Emoji';
+				font-size: 1rem;
+				font-weight: 400;
+				line-height: 1.5;
+				text-align: left;
+			}
+			html {
+				box-sizing: border-box;
+				-ms-overflow-style: scrollbar;
+			}
+			*,
+			*:before,
+			*:after {
+				box-sizing: inherit;
+			}
+			:root {
+				--font-color-secondary: #808080;
+				--font-color-primary: #000;
+				--background-color-section-even: #f8f8f8;
+			}
+			html {
+				background-color: #f8f8f8;
+				background-color: var(--background-color-section-even);
+			}
+			body {
+				font-family: var(--font-family);
+				font-weight: var(--font-weight);
+				text-transform: var(--text-transform);
+				color: #000;
+				color: var(--font-color-primary);
+				font-size: var(--font-size-mobile-global-primary);
+			}
+			@media (min-width: 992px) {
+				body {
+					font-size: var(--font-size-desktop-global-primary);
+				}
+			}
+			@-webkit-keyframes showBlur {
+				0% {
+					opacity: 0;
+				}
+				to {
+					opacity: 1;
+				}
+			}
+			@-webkit-keyframes smoothImage {
+				0% {
+					opacity: 0;
+				}
+				to {
+					opacity: 1;
+				}
+			}
+		</style>
+		<link
+			rel="stylesheet"
+			href="https://onepagebooking.com/opb-version-6/styles.css"
+			media="print"
+			onload="this.media='all'"
+		/>
+		<noscript
+			><link rel="stylesheet" href="https://onepagebooking.com/opb-version-6/styles.css"
+		/></noscript>
+	</head>
+
+	<body data-hotel-id="the-companion-vienna">
+		<noscript>
+			<style type="text/css">
+				#content {
+					display: flex;
+					position: relative;
+					height: 100vh;
+					align-items: center;
+					justify-content: center;
+				}
+
+				#content > div {
+					text-align: center;
+				}
+
+				h1 {
+					font-size: 50px;
+					line-height: 1;
+					margin: 0 0 0.5rem;
+				}
+
+				h3 {
+					font-size: 23px;
+					margin: 0 0 0.5rem;
+				}
+
+				.powered-by {
+					padding-top: 50px;
+					font-size: 14px;
+				}
+
+				a {
+					text-decoration: underline;
+					color: #333;
+				}
+
+				a:hover {
+					color: #37d389;
+				}
+			</style>
+			<div class="container" id="content">
+				<div>
+					<h1>No javascript detected</h1>
+					<h3>You don't have javascript enabled.</h3>
+					<div class="powered-by">
+						powered by
+						<a href="https://www.hotelnetsolutions.de/" target="_blank">HotelNetSolutions</a>
+					</div>
+				</div>
+			</div>
+		</noscript>
+		<script>
+			const urlPath = window.location.pathname.substr(1);
+			const theme =
+				document.body.getAttribute('data-hotel-id') ||
+				new URLSearchParams(window.location.search).get('theme');
+			const hotelID = theme ? theme : urlPath.indexOf('/') < 0 ? urlPath : urlPath.split('/')[0];
+			const headElement = document.getElementsByTagName('head')[0];
+
+			const cssLink = document.createElement('link');
+			cssLink.href =
+				'https://onepagebooking.com/opb-version-6/assets/hotelstyles/' + hotelID + '/theme.css';
+			cssLink.type = 'text/css';
+			cssLink.rel = 'stylesheet';
+			cssLink.media = 'screen,print';
+
+			cssLink.onload = () => {
+				if (typeof Event === 'function') {
+					document.dispatchEvent(new Event('styles-loaded'));
+				} else {
+					const event = this.document.createEvent('Event');
+					event.initEvent('styles-loaded', true, true);
+					document.dispatchEvent(event);
+				}
+			};
+			headElement.appendChild(cssLink);
+
+			const favLink = document.createElement('link');
+			favLink.href =
+				'https://onepagebooking.com/opb-version-6/assets/hotelstyles/' + hotelID + '/favicon.png';
+			favLink.type = 'image/x-icon';
+			favLink.rel = 'icon';
+			headElement.appendChild(favLink);
+		</script>
+		<opb6-root></opb6-root>
+		<script src="https://onepagebooking.com/opb-version-6/runtime.js" type="module"></script>
+		<script src="https://onepagebooking.com/opb-version-6/polyfills.js" type="module"></script>
+		<script src="https://onepagebooking.com/opb-version-6/main.js" type="module"></script>
+	</body>
 </html>
